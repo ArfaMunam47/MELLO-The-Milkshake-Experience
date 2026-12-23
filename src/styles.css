@@ -40,6 +40,12 @@
   --color-glass-border: var(--glass-border);
   --color-flavour-ink: var(--f-ink);
   --color-flavour-deep: var(--f-deep);
+  --color-plum-deep: var(--plum-deep);
+  --color-plum: var(--plum);
+  --color-lilac: var(--lilac);
+  --color-candy: var(--candy);
+  --color-blush: var(--blush);
+  --color-cream: var(--cream);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -85,6 +91,12 @@
 :root {
   --radius: 0.625rem;
   --on-flavour: oklch(0.99 0.008 80);
+  --plum-deep: oklch(0.22 0.075 308);
+  --plum: oklch(0.42 0.16 308);
+  --lilac: oklch(0.86 0.075 312);
+  --candy: oklch(0.68 0.17 8);
+  --blush: oklch(0.91 0.05 15);
+  --cream: oklch(0.965 0.028 82);
   --glass: oklch(1 0 0 / 12%);
   --glass-strong: oklch(1 0 0 / 22%);
   --glass-border: oklch(1 0 0 / 30%);
@@ -360,4 +372,39 @@ html.mello-cursor-press .mello-cursor-core {
   .mello-cursor-mark {
     transition: none;
   }
+}
+
+/* ---------- Sections below the hero ---------- */
+.flavour-arch {
+  background:
+    radial-gradient(75% 55% at 50% 58%, color-mix(in oklab, var(--f-glow) 85%, transparent), transparent 72%),
+    linear-gradient(170deg, var(--f-from), var(--f-to));
+}
+.plum-glow {
+  background:
+    radial-gradient(50% 40% at 85% 8%, color-mix(in oklab, var(--plum) 90%, transparent), transparent 70%),
+    radial-gradient(45% 35% at 5% 75%, color-mix(in oklab, var(--candy) 30%, transparent), transparent 70%),
+    var(--plum-deep);
+}
+.story-stage {
+  background:
+    radial-gradient(60% 45% at 50% 55%, color-mix(in oklab, var(--lilac) 75%, transparent), transparent 72%),
+    linear-gradient(165deg, var(--candy), var(--plum) 75%);
+}
+.cta-stage {
+  background:
+    radial-gradient(45% 55% at 76% 50%, color-mix(in oklab, var(--candy) 90%, transparent), transparent 72%),
+    linear-gradient(135deg, var(--plum-deep) 5%, var(--plum) 55%, var(--candy) 115%);
+}
+.story-blob { animation: blob 14s ease-in-out infinite alternate; }
+@keyframes blob {
+  from { border-radius: 46% 54% 38% 62% / 55% 42% 58% 45%; rotate: -6deg; }
+  to { border-radius: 60% 40% 57% 43% / 40% 60% 40% 60%; rotate: 8deg; }
+}
+[data-reveal="hidden"] { opacity: 0; translate: 0 3rem; }
+[data-reveal="shown"] { transition: opacity 0.8s ease, translate 0.8s cubic-bezier(0.2, 0.9, 0.2, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-float, .story-blob { animation: none; }
+  [data-reveal] { transition: none; }
 }

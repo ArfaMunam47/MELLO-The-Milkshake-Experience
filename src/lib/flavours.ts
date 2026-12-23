@@ -30,6 +30,10 @@ export type Flavour = {
   name: string;
   product: string;
   description: string;
+  /** Short line for the shake menu. */
+  blurb: string;
+  /** Sample price in US dollars until real prices are given. */
+  price: number;
   tags: [string, string, string];
   kcal: number;
   ml: number;
@@ -69,6 +73,8 @@ export const flavours: Flavour[] = [
       name: "Strawberry",
       product: "Strawberry Bliss",
       description: "Sun-ripened strawberries whirled into silky vanilla cream.",
+      blurb: "Pink, fruity and smooth: the one that starts it all.",
+      price: 6.50,
       tags: ["Fruity", "Creamy", "Classic"],
       kcal: 350,
       ml: 250,
@@ -89,6 +95,8 @@ export const flavours: Flavour[] = [
       name: "Blueberry",
       product: "Blueberry Velvet",
       description: "Plump wild blueberries folded into a deep violet, velvety shake.",
+      blurb: "Deep violet, velvety and berry-bright.",
+      price: 6.75,
       tags: ["Berry", "Velvety", "Tangy"],
       kcal: 320,
       ml: 250,
@@ -109,6 +117,8 @@ export const flavours: Flavour[] = [
       name: "Mango",
       product: "Mango Sunburst",
       description: "Golden mango blended thick, bright and full of summer.",
+      blurb: "A thick golden swirl with a sunny, tropical mood.",
+      price: 6.75,
       tags: ["Tropical", "Sunny", "Smooth"],
       kcal: 340,
       ml: 250,
@@ -129,6 +139,8 @@ export const flavours: Flavour[] = [
       name: "Kiwi",
       product: "Kiwi Breeze",
       description: "Zesty green kiwi with a cool, creamy finish and a little crunch.",
+      blurb: "Green, zesty and a little bit cheeky.",
+      price: 6.50,
       tags: ["Zesty", "Fresh", "Light"],
       kcal: 290,
       ml: 250,
@@ -149,6 +161,8 @@ export const flavours: Flavour[] = [
       name: "Chocolate",
       product: "Double Cocoa",
       description: "Dark cocoa and milk chocolate, rippled thick and slow.",
+      blurb: "Dark and milk chocolate in one rich ripple.",
+      price: 7.00,
       tags: ["Rich", "Indulgent", "Cocoa"],
       kcal: 420,
       ml: 250,
@@ -169,6 +183,8 @@ export const flavours: Flavour[] = [
       name: "Vanilla",
       product: "Vanilla Cloud",
       description: "Real vanilla bean, cold cream and a whipped, cloud-soft crown.",
+      blurb: "Soft, creamy and crowned with whipped swirls.",
+      price: 6.25,
       tags: ["Bean", "Silky", "Whipped"],
       kcal: 360,
       ml: 250,
@@ -188,4 +204,10 @@ export const flavours: Flavour[] = [
 /** Index after moving `step` places, wrapping around at both ends. */
 export function wrapIndex(index: number, step: number): number {
   return (((index + step) % flavours.length) + flavours.length) % flavours.length;
+}
+
+const price = new Intl.NumberFormat("en-US", { style: "currency", currency: "USD" });
+
+export function formatPrice(value: number): string {
+  return price.format(value);
 }

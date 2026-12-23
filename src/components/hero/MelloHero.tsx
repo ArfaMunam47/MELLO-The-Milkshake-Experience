@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties, type PointerEvent } from "react";
-import { toast } from "sonner";
 
 import { Dock } from "@/components/hero/Dock";
 import { MelloCursor } from "@/components/hero/MelloCursor";
@@ -9,9 +8,14 @@ import { flavours, wrapIndex } from "@/lib/flavours";
 
 type Slide = { active: number; previous: number | null; dir: 1 | -1 };
 
-export function MelloHero() {
+export function MelloHero({
+  cartCount,
+  onAdd,
+}: {
+  cartCount: number;
+  onAdd: (product: string) => void;
+}) {
   const [slide, setSlide] = useState<Slide>({ active: 0, previous: null, dir: 1 });
-  const [cartCount, setCartCount] = useState(0);
   const [liked, setLiked] = useState<string[]>([]);
   const root = useRef<HTMLElement>(null);
   const swipeStart = useRef<number | null>(null);
@@ -51,9 +55,11 @@ export function MelloHero() {
   if (!flavour) return null;
 
   return (
-    <main
+    <section
+      id="home"
+      aria-label="MELLO flavours"
       ref={root}
-      className={`hero relative h-svh w-full touch-none overflow-hidden font-sans text-on-flavour flavour-${flavour.id}`}
+      className={`hero relative h-svh w-full touch-pan-y touch-pinch-zoom overflow-hidden font-sans text-on-flavour flavour-${flavour.id}`}
       style={{ "--dir": slide.dir } as CSSProperties}
       onPointerMove={onPointerMove}
       onPointerDown={(event) => {
@@ -104,14 +110,11 @@ export function MelloHero() {
             ids.includes(flavour.id) ? ids.filter((id) => id !== flavour.id) : [...ids, flavour.id],
           )
         }
-        onAdd={() => {
-          setCartCount((n) => n + 1);
-          toast(`${flavour.product} added to your cart.`);
-        }}
+        onAdd={() => onAdd(flavour.product)}
         onStep={step}
         onSelect={select}
       />
       <MelloCursor />
-    </main>
+    </section>
   );
 }

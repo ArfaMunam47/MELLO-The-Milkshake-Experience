@@ -1,4 +1,5 @@
 import { ArrowUpRight, ChevronDown, Menu, ShoppingBag } from "lucide-react";
+import { useRef } from "react";
 import { toast } from "sonner";
 
 import {
@@ -9,8 +10,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { flavours } from "@/lib/flavours";
-
-const soon = (what: string) => toast(`${what} is coming soon.`);
+import { scrollToSection } from "@/lib/scroll";
 
 const linkClass =
   "flex items-center gap-1 rounded-full px-4 py-2 text-sm font-medium transition-colors hover:bg-glass-strong focus-visible:outline-2 focus-visible:outline-on-flavour lg:px-5";
@@ -22,6 +22,18 @@ export function Navbar({
   cartCount: number;
   onSelect: (index: number) => void;
 }) {
+  // Menus hand focus back to their button when they close, which would cancel the scroll.
+  const destination = useRef<string | null>(null);
+  const goAfterClose = (event: Event) => {
+    if (!destination.current) return;
+    event.preventDefault();
+    scrollToSection(destination.current);
+    destination.current = null;
+  };
+  const goTo = (id: string) => () => {
+    destination.current = id;
+  };
+
   const flavourItems = flavours.map((flavour, index) => (
     <DropdownMenuItem key={flavour.id} onSelect={() => onSelect(index)}>
       <span className="text-muted-foreground tabular-nums">0{index + 1}</span>
@@ -53,14 +65,20 @@ export function Navbar({
           <DropdownMenuTrigger className={linkClass}>
             Our Shakes <ChevronDown className="size-3.5" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="center" className="min-w-44 rounded-2xl p-2 font-sans">
+          <DropdownMenuContent
+            align="center"
+            onCloseAutoFocus={goAfterClose}
+            className="min-w-44 rounded-2xl p-2 font-sans"
+          >
             {flavourItems}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem onSelect={goTo("shakes")}>See the shake menu</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
-        <button type="button" className={`${linkClass} max-lg:hidden`} onClick={() => soon("Our story")}>
+        <button type="button" className={`${linkClass} max-lg:hidden`} onClick={() => scrollToSection("story")}>
           About Us
         </button>
-        <button type="button" className={`${linkClass} max-lg:hidden`} onClick={() => soon("Contact")}>
+        <button type="button" className={`${linkClass} max-lg:hidden`} onClick={() => scrollToSection("contact")}>
           Contact
         </button>
       </nav>
@@ -83,7 +101,7 @@ export function Navbar({
         </button>
         <button
           type="button"
-          onClick={() => soon("Online ordering")}
+          onClick={() => scrollToSection("shakes")}
           className="group flex h-11 items-center gap-3 rounded-full bg-on-flavour pr-1.5 pl-4 text-sm font-semibold whitespace-nowrap text-flavour-deep transition-transform hover:scale-[1.03] sm:h-12 sm:pl-6"
         >
           Order now
@@ -98,11 +116,16 @@ export function Navbar({
           >
             <Menu className="size-5" />
           </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="min-w-48 rounded-2xl p-2 font-sans">
+          <DropdownMenuContent
+            align="end"
+            onCloseAutoFocus={goAfterClose}
+            className="min-w-48 rounded-2xl p-2 font-sans"
+          >
             {flavourItems}
             <DropdownMenuSeparator />
-            <DropdownMenuItem onSelect={() => soon("Our story")}>About Us</DropdownMenuItem>
-            <DropdownMenuItem onSelect={() => soon("Contact")}>Contact</DropdownMenuItem>
+            <DropdownMenuItem onSelect={goTo("shakes")}>Shake menu</DropdownMenuItem>
+            <DropdownMenuItem onSelect={goTo("story")}>About Us</DropdownMenuItem>
+            <DropdownMenuItem onSelect={goTo("contact")}>Contact</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

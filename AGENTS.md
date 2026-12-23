@@ -30,5 +30,6 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Architecture
+- The site is one scrolling route: `src/components/MelloSite.tsx` composes the hero and `src/components/sections/` and owns the cart count, so every add button shares it.
 - Flavour data and artwork live in `src/lib/flavours.ts`; hero pieces in `src/components/hero/` read from it, so a flavour changes in one place.
 - Product imagery is pre-rendered transparent cut-outs animated with CSS, not a WebGL scene; why: photographic realism at low load cost.

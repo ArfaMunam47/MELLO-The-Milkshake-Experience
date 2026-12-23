@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
-import { MelloHero } from "@/components/hero/MelloHero";
+import { MelloSite } from "@/components/MelloSite";
 
 const title = "MELLO — Six milkshakes, one happy mood";
 const description =
@@ -19,5 +19,5 @@ export const Route = createFileRoute("/")({
       { name: "twitter:card", content: "summary_large_image" },
     ],
   }),
-  component: MelloHero,
+  component: MelloSite,
 });
