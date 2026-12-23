@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture
+- Flavour data and artwork live in `src/lib/flavours.ts`; hero pieces in `src/components/hero/` read from it, so a flavour changes in one place.
+- Product imagery is pre-rendered transparent cut-outs animated with CSS, not a WebGL scene; why: photographic realism at low load cost.
