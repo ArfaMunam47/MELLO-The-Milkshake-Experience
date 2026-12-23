@@ -41,16 +41,16 @@ export function Dock({ active, liked, onLike, onAdd, onStep, onSelect }: DockPro
         <button
           type="button"
           onClick={() => onStep(1)}
-          aria-label={`Preview next flavour, ${next.name}`}
+          aria-label={`${flavour.name} shown. Go to next flavour, ${next.name}`}
           className="group relative w-20 shrink-0 overflow-hidden rounded-2xl bg-glass-strong [@media(max-height:500px)]:hidden"
         >
           <img
-            key={next.id}
-            src={next.cup}
+            key={flavour.id}
+            src={flavour.cup}
             alt=""
             className="hero-rise absolute inset-x-0 top-1 mx-auto h-[calc(100%-1.5rem)] w-auto transition-[scale] group-hover:scale-110"
           />
-          <span className="absolute inset-x-0 bottom-1 text-[0.65rem] font-medium">Next up</span>
+          <span className="absolute inset-x-0 bottom-1 text-[0.65rem] font-medium">{flavour.name}</span>
         </button>
 
         <div key={flavour.id} className="hero-rise flex min-w-0 flex-1 flex-col justify-between gap-2 py-1">

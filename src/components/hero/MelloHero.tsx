@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState, type CSSProperties, type Poin
 import { toast } from "sonner";
 
 import { Dock } from "@/components/hero/Dock";
+import { MelloCursor } from "@/components/hero/MelloCursor";
 import { Navbar } from "@/components/hero/Navbar";
 import { Stage, type LayerState } from "@/components/hero/Stage";
 import { flavours, wrapIndex } from "@/lib/flavours";
@@ -110,6 +111,7 @@ export function MelloHero() {
         onStep={step}
         onSelect={select}
       />
+      <MelloCursor />
     </main>
   );
 }

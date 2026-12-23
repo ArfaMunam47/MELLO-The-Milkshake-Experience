@@ -278,3 +278,86 @@
   .hero *, .hero *::before { animation: none !important; transition: none !important; }
   .hero [data-state="leaving"] { visibility: hidden; }
 }
+
+/* ---------- MELLO cursor (mouse only; the classes are set by MelloCursor) ---------- */
+:root {
+  --cursor-cream: oklch(0.96 0.035 85);
+  --cursor-plum: oklch(0.43 0.17 305);
+}
+html.mello-cursor-on,
+html.mello-cursor-on * {
+  cursor: none !important;
+}
+.mello-cursor,
+.mello-cursor-trail {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 2147483647;
+  pointer-events: none;
+  opacity: 0;
+}
+html.mello-cursor-on :is(.mello-cursor, .mello-cursor-trail) {
+  opacity: 1;
+}
+.mello-cursor-trail::before {
+  content: "";
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  translate: -50% -50%;
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--cursor-plum) 55%, transparent), transparent 70%);
+}
+.mello-cursor-core {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  translate: -50% -50%;
+  border: 2px solid var(--cursor-plum);
+  border-radius: 50%;
+  background: var(--cursor-cream);
+  color: var(--cursor-plum);
+  box-shadow:
+    0 0 0 1px var(--cursor-cream),
+    0 0 14px 2px color-mix(in oklab, var(--cursor-plum) 50%, transparent);
+  transition:
+    width 0.25s,
+    height 0.25s,
+    background-color 0.25s,
+    border-color 0.25s,
+    color 0.25s,
+    scale 0.15s;
+}
+.mello-cursor-mark {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  transition:
+    translate 0.25s,
+    background-color 0.25s,
+    color 0.25s;
+}
+/* Over something clickable: a see-through ring, so the label underneath stays readable */
+html.mello-cursor-hover .mello-cursor-core {
+  width: 44px;
+  height: 44px;
+  background: color-mix(in oklab, var(--cursor-plum) 16%, transparent);
+}
+html.mello-cursor-hover .mello-cursor-mark {
+  translate: 17px 17px;
+  background: var(--cursor-plum);
+  color: var(--cursor-cream);
+}
+html.mello-cursor-press .mello-cursor-core {
+  scale: 0.82;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mello-cursor-core,
+  .mello-cursor-mark {
+    transition: none;
+  }
+}
