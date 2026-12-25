@@ -68,7 +68,6 @@ const stories: { title: string; text: string; plate: Flavour["id"]; pieces: Piec
       { flavour: "vanilla", bit: 2, className: "top-[8%] right-[4%] w-[32%] rotate-12" },
       { flavour: "vanilla", bit: 4, className: "bottom-[5%] left-[4%] w-[33%]" },
       { flavour: "chocolate", bit: 4, className: "right-[5%] bottom-[14%] w-[36%] rotate-6" },
-      { flavour: "vanilla", bit: 0, className: "top-[43%] left-[28%] w-[46%]" },
     ],
   },
 ];

@@ -28,7 +28,7 @@ export function FinalCta() {
         src={hero.wave}
         alt=""
         loading="lazy"
-        className="pointer-events-none absolute inset-x-0 bottom-0 h-40 w-full object-cover opacity-90 sm:h-56"
+        className="pointer-events-none absolute inset-x-0 bottom-0 hero-wave h-28 w-full object-cover opacity-90 sm:h-44"
       />
       <div className="relative mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.25fr_1fr]">
         <Reveal className="text-center lg:text-left">

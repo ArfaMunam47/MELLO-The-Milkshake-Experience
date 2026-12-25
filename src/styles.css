@@ -396,7 +396,18 @@ html.mello-cursor-press .mello-cursor-core {
     radial-gradient(45% 55% at 76% 50%, color-mix(in oklab, var(--candy) 90%, transparent), transparent 72%),
     linear-gradient(135deg, var(--plum-deep) 5%, var(--plum) 55%, var(--candy) 115%);
 }
-.story-blob { animation: blob 14s ease-in-out infinite alternate; }
+.story-blob {
+  border-radius: 46% 54% 38% 62% / 55% 42% 58% 45%;
+  animation: blob 14s ease-in-out infinite alternate;
+}
+.slice-bg { background: linear-gradient(115deg, var(--f-from), var(--f-to)); }
+.slice-rise, .slice-fall { --slant: clamp(2.5rem, 9vw, 8rem); top: calc(-1 * var(--slant)); }
+.slice-rise { clip-path: polygon(0 var(--slant), 100% 0, 100% 100%, 0 100%); }
+.slice-fall { clip-path: polygon(0 0, 100% var(--slant), 100% 100%, 0 100%); }
+.straw {
+  background: repeating-linear-gradient(150deg, var(--cream) 0 10px, var(--f-from) 10px 20px);
+  box-shadow: inset -3px 0 6px oklch(0 0 0 / 25%);
+}
 @keyframes blob {
   from { border-radius: 46% 54% 38% 62% / 55% 42% 58% 45%; rotate: -6deg; }
   to { border-radius: 60% 40% 57% 43% / 40% 60% 40% 60%; rotate: 8deg; }

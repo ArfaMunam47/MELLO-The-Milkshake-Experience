@@ -7,6 +7,7 @@ import { FinalCta } from "@/components/sections/FinalCta";
 import { Footer } from "@/components/sections/Footer";
 import { Ingredients } from "@/components/sections/Ingredients";
 import { ShakeMenu } from "@/components/sections/ShakeMenu";
+import { Spotlight } from "@/components/sections/Spotlight";
 import { Story } from "@/components/sections/Story";
 
 /** The whole page. The cart is counted here so the hero and the menu share it. */
@@ -25,6 +26,7 @@ export function MelloSite() {
         <ShakeMenu onAdd={addToCart} />
         <Ingredients />
         <Story />
+        <Spotlight />
         <CustomerLove />
         <FinalCta />
       </main>

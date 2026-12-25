@@ -20,6 +20,24 @@ const testimonials = [
     detail: "Favourite shake",
     look: "bg-candy text-plum-deep -rotate-1 md:mt-16",
   },
+  {
+    quote: "What did someone say after trying a new flavour? Their words belong here.",
+    name: "Customer name",
+    detail: "Favourite shake",
+    look: "bg-candy text-plum-deep rotate-2 md:mt-8",
+  },
+  {
+    quote: "Share a real note about the shake a regular keeps coming back for.",
+    name: "Customer name",
+    detail: "Favourite shake",
+    look: "bg-cream text-plum-deep -rotate-2",
+  },
+  {
+    quote: "A cheerful line from a family, a student or a friend group goes here.",
+    name: "Customer name",
+    detail: "Favourite shake",
+    look: "bg-plum text-cream rotate-1 md:mt-16",
+  },
 ];
 
 export function CustomerLove() {

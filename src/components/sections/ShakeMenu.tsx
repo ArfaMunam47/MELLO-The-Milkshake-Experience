@@ -11,10 +11,11 @@ function Shake({ flavour, index, onAdd }: { flavour: Flavour; index: number; onA
     <article className={`group flex h-full flex-col flavour-${flavour.id}`}>
       <div className="relative aspect-[4/5]">
         {/* Coloured arch the glass bursts out of */}
-        <div className="flavour-arch absolute inset-x-[4%] top-[14%] bottom-0 overflow-hidden rounded-t-full rounded-b-[2.5rem] transition-transform duration-500 group-hover:scale-[1.02]">
+        <div className="flavour-arch absolute inset-x-[4%] top-[14%] bottom-0 overflow-hidden rounded-[50%_50%_2.5rem_2.5rem/40%_40%_2.5rem_2.5rem] @container transition-transform duration-500 group-hover:scale-[1.02]">
           <span
             aria-hidden="true"
-            className="absolute inset-x-0 top-[34%] text-center font-display text-[clamp(3rem,6.5vw,5.5rem)] leading-none font-black tracking-[-0.04em] whitespace-nowrap text-flavour-ink opacity-55"
+            className="absolute inset-x-0 top-[34%] text-center font-display leading-none font-black tracking-[-0.04em] whitespace-nowrap text-flavour-ink opacity-55"
+            style={{ fontSize: `min(5.5rem, ${(90 / flavour.em).toFixed(1)}cqw)` }}
           >
             {flavour.name}
           </span>
