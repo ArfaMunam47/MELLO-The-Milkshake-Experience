@@ -6,6 +6,7 @@ import { CustomerLove } from "@/components/sections/CustomerLove";
 import { FinalCta } from "@/components/sections/FinalCta";
 import { Footer } from "@/components/sections/Footer";
 import { Ingredients } from "@/components/sections/Ingredients";
+import { ShakeEdit } from "@/components/sections/ShakeEdit";
 import { ShakeMenu } from "@/components/sections/ShakeMenu";
 import { Spotlight } from "@/components/sections/Spotlight";
 import { Story } from "@/components/sections/Story";
@@ -28,6 +29,7 @@ export function MelloSite() {
         <Story />
         <Spotlight />
         <CustomerLove />
+        <ShakeEdit />
         <FinalCta />
       </main>
       <Footer />

@@ -261,7 +261,26 @@
 [data-motion="bit"][data-state="leaving"] { animation: bit-out 0.7s cubic-bezier(0.6, 0, 0.8, 0.4) calc(var(--i) * 30ms) both; }
 .hero-rise { animation: rise 0.7s cubic-bezier(0.2, 0.9, 0.2, 1) 0.2s both; }
 .hero-float { animation: float 6s ease-in-out calc(var(--i) * -1.3s) infinite; }
-.hero-spin { animation: spin 18s linear infinite; }
+.hero-seal {
+  background: radial-gradient(
+    circle at 35% 30%,
+    color-mix(in oklab, var(--f-from) 55%, var(--f-to)),
+    color-mix(in oklab, var(--f-to) 88%, var(--f-deep))
+  );
+  border: 1.5px solid color-mix(in oklab, var(--on-flavour) 70%, transparent);
+  box-shadow:
+    0 14px 36px -10px color-mix(in oklab, var(--f-deep) 55%, transparent),
+    inset 0 1px 0 color-mix(in oklab, var(--on-flavour) 32%, transparent);
+  transition:
+    background 0.8s ease,
+    border-color 0.8s ease,
+    box-shadow 0.8s ease;
+}
+.hero-spin {
+  transform-origin: center;
+  will-change: transform;
+  animation: seal-spin 18s linear infinite;
+}
 
 @keyframes title-in { from { transform: translateX(calc(var(--dir) * 100vw)); } to { transform: none; } }
 @keyframes title-out { from { transform: none; } to { transform: translateX(calc(var(--dir) * -100vw)); } }
@@ -285,6 +304,7 @@
 }
 @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes float { 0%, 100% { transform: translateY(-7px) rotate(-3deg); } 50% { transform: translateY(9px) rotate(4deg); } }
+@keyframes seal-spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
 
 @media (prefers-reduced-motion: reduce) {
   .hero *, .hero *::before { animation: none !important; transition: none !important; }
@@ -419,3 +439,26 @@ html.mello-cursor-press .mello-cursor-core {
   .hero-float, .story-blob { animation: none; }
   [data-reveal] { transition: none; }
 }
+
+/* ---------- Order page transitions ---------- */
+.order-swap {
+  animation: order-swap 0.42s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.order-dot-texture {
+  background-image: radial-gradient(oklch(0.22 0.075 308 / 7%) 1px, transparent 1px);
+  background-size: 26px 26px;
+}
+@keyframes order-swap {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .order-swap { animation: none; }
+}
+

@@ -1,14 +1,7 @@
 /** The six MELLO flavours, in display order. */
 
-const pointers = import.meta.glob<{ url: string }>("../assets/flavours/*.asset.json", {
-  eager: true,
-  import: "default",
-});
-
 function image(name: string): string {
-  const pointer = pointers[`../assets/flavours/${name}.webp.asset.json`];
-  if (!pointer) throw new Error(`Missing flavour image: ${name}`);
-  return pointer.url;
+  return `/assets/flavours/${name}.webp`;
 }
 
 /** One floating ingredient: centre (% of screen), width (vmin), blur and parallax depth. */

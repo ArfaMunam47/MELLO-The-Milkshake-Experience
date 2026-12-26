@@ -88,17 +88,19 @@ export function MelloHero({
       {/* Rotating seal at the foot of the glass */}
       <div
         aria-hidden="true"
-        className="glass pointer-events-none absolute bottom-5 left-[calc(50%+12.5svh)] z-[28] hidden size-28 place-items-center rounded-full lg:grid [@media(max-height:620px)]:hidden"
+        className="hero-seal pointer-events-none absolute bottom-7 left-[calc(50%+12svh)] z-[28] hidden size-28 place-items-center rounded-full text-on-flavour md:grid lg:bottom-8 lg:left-[calc(50%+12.5svh)] lg:size-[7.25rem] [@media(max-height:420px)]:hidden"
       >
-        <svg viewBox="0 0 100 100" className="hero-spin absolute inset-0 fill-current">
+        <svg viewBox="0 0 100 100" className="hero-spin absolute inset-0 size-full fill-current">
           <path id="seal" fill="none" d="M50 50m-39 0a39 39 0 1 1 78 0a39 39 0 1 1-78 0" />
-          <text className="text-[8.5px] font-semibold tracking-[0.18em] uppercase">
-            <textPath href="#seal" textLength="240">
+          <text className="text-[8.2px] font-bold tracking-[0.16em] uppercase">
+            <textPath href="#seal" textLength="242" lengthAdjust="spacing">
               Real ingredients • Blended fresh •
             </textPath>
           </text>
         </svg>
-        <span className="font-display text-xl font-black">100%</span>
+        <span className="relative font-display text-xl font-black tracking-[-0.02em] lg:text-[1.4rem]">
+          100%
+        </span>
       </div>
 
       <Navbar cartCount={cartCount} onSelect={select} />

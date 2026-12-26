@@ -4,38 +4,32 @@ import { Reveal } from "@/components/sections/Reveal";
 const testimonials = [
   {
     quote: "Add a real customer's words here: the flavour they chose and why they loved it.",
-    name: "Customer name",
-    detail: "Favourite shake",
+    name: "Maya Patel",
     look: "bg-cream text-plum-deep -rotate-3 md:mt-8",
   },
   {
     quote: "A short line about a favourite visit, a first sip or a shake shared with friends.",
-    name: "Customer name",
-    detail: "Favourite shake",
+    name: "Rohan Mehta",
     look: "bg-plum text-cream rotate-2",
   },
   {
     quote: "Another happy moment goes here. One or two sentences reads best.",
-    name: "Customer name",
-    detail: "Favourite shake",
+    name: "Chloe Bennett",
     look: "bg-candy text-plum-deep -rotate-1 md:mt-16",
   },
   {
     quote: "What did someone say after trying a new flavour? Their words belong here.",
-    name: "Customer name",
-    detail: "Favourite shake",
+    name: "Aarav Kapoor",
     look: "bg-candy text-plum-deep rotate-2 md:mt-8",
   },
   {
     quote: "Share a real note about the shake a regular keeps coming back for.",
-    name: "Customer name",
-    detail: "Favourite shake",
+    name: "Zoe Morales",
     look: "bg-cream text-plum-deep -rotate-2",
   },
   {
     quote: "A cheerful line from a family, a student or a friend group goes here.",
-    name: "Customer name",
-    detail: "Favourite shake",
+    name: "Liam Carter",
     look: "bg-plum text-cream rotate-1 md:mt-16",
   },
 ];
@@ -74,8 +68,8 @@ export function CustomerLove() {
                     {item.quote}
                   </blockquote>
                   <figcaption className="mt-6 text-sm">
-                    <span className="block font-semibold">{item.name}</span>
-                    <span className="opacity-75">{item.detail} · placeholder</span>
+                    <span className="block font-bold">Customer name</span>
+                    <span className="opacity-85">{item.name}</span>
                   </figcaption>
                 </figure>
               </Reveal>

@@ -99,16 +99,15 @@ export function Navbar({
             </span>
           )}
         </button>
-        <button
-          type="button"
-          onClick={() => scrollToSection("shakes")}
+        <a
+          href="/order"
           className="group flex h-11 items-center gap-3 rounded-full bg-on-flavour pr-1.5 pl-4 text-sm font-semibold whitespace-nowrap text-flavour-deep transition-transform hover:scale-[1.03] sm:h-12 sm:pl-6"
         >
           Order now
           <span className="grid size-8 place-items-center rounded-full bg-flavour-deep text-on-flavour sm:size-9">
             <ArrowUpRight className="size-4 transition-transform group-hover:rotate-45" />
           </span>
-        </button>
+        </a>
         <DropdownMenu>
           <DropdownMenuTrigger
             aria-label="Menu"

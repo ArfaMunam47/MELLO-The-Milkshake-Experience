@@ -64,9 +64,9 @@ const stories: { title: string; text: string; plate: Flavour["id"]; pieces: Piec
     text: "Chocolate goes rich and rippled. Vanilla keeps it soft, creamy and crowned with a swirl.",
     plate: "chocolate",
     pieces: [
-      { flavour: "chocolate", bit: 0, className: "top-[3%] left-[10%] w-[36%] -rotate-12" },
-      { flavour: "vanilla", bit: 2, className: "top-[8%] right-[4%] w-[32%] rotate-12" },
-      { flavour: "vanilla", bit: 4, className: "bottom-[5%] left-[4%] w-[33%]" },
+      { flavour: "chocolate", bit: 0, className: "top-[2%] left-[6%] w-[42%] -rotate-12" },
+      { flavour: "vanilla", bit: 0, className: "top-[7%] right-[2%] w-[36%] rotate-12" },
+      { flavour: "vanilla", bit: 4, className: "bottom-[5%] left-[4%] w-[37%]" },
       { flavour: "chocolate", bit: 4, className: "right-[5%] bottom-[14%] w-[36%] rotate-6" },
     ],
   },
