@@ -23,28 +23,7 @@ MELLO is a milkshake brand website that combines a playful identity with a clean
 - JavaScript
 - HTML
 - CSS
-- [Add any additional libraries or technologies used in the project]
 
-## 🚀 Getting Started
-
-To run the project locally:
-
-1. Clone the repository:
-   ```bash
-   git clone YOUR_REPOSITORY_URL
-   ```
-2. Navigate to the project folder:
-   ```bash
-   cd mello-milkshake-website
-   ```
-3. Install dependencies:
-   ```bash
-   npm install
-   ```
-4. Start the development server:
-   ```bash
-   npm run dev
-   ```
 
 ## 🎯 Project Goal
 
